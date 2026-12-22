@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#f3f0e8"/>
 <meta name="description" content="Kabod Stylez is an events and lifestyle brand in Lusaka, Zambia, offering wedding planning, styling, bridal services and event management."/>
 <title>Kabod Stylez — Events & Lifestyle | Lusaka, Zambia</title>
+<script>
+(function(){
+  try{
+    var theme=localStorage.getItem('kabod-theme')==='dark'?'dark':'light';
+    document.documentElement.dataset.theme=theme;
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', theme==='dark'?'#0b0a08':'#f3f0e8');
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div id="root"></div>

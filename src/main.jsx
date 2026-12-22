@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowUpRight,ArrowRight,Menu,X,ChevronDown,ChevronLeft,ChevronRight,Check,Instagram,Phone,MapPin,MessageCircle,CalendarDays,Heart,Flower2,Camera,Briefcase,Mic,Play} from 'lucide-react';
+import {ArrowUpRight,ArrowRight,Menu,X,ChevronDown,ChevronLeft,ChevronRight,Check,Instagram,Phone,MapPin,MessageCircle,CalendarDays,Heart,Flower2,Camera,Briefcase,Mic,Play,Moon,Sun} from 'lucide-react';
 import {imagery,business,services,gallery,packages,whatsapp} from './data.js';
 import {serviceDetails,commitment} from './service-details.js';
 import {real,portfolio,testimonials} from './portfolio.js';
@@ -13,10 +13,21 @@ function Photo({image,className='',style={}}){
 }
 function Logo({footer=false}){return <a className={'brand '+(footer?'brand-footer':'')} href="#home" aria-label="Kabod Stylez homepage"><Photo image={imagery.logo} className="brand-mark"/><span><strong>Kabod Stylez</strong><small>Events &amp; Lifestyle</small></span></a>}
 const nav=[['Home','home'],['About','about'],['Services','services'],['Portfolio','gallery'],['Testimonials','testimonials'],['Packages','packages'],['Contact','contact']];
+function applyTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ localStorage.setItem('kabod-theme',theme);
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#0b0a08':'#f3f0e8');
+}
+function ThemeToggle({theme,onToggle}){
+ const dark=theme==='dark';
+ return <button type="button" className="theme-toggle" aria-pressed={dark} aria-label={dark?'Switch to light mode':'Switch to dark mode'} onClick={onToggle}>{dark?<Sun size={16}/>:<Moon size={16}/>}<span>{dark?'Light':'Dark'}</span></button>
+}
 function Header(){
  const [open,setOpen]=useState(false);
+ const [theme,setTheme]=useState(()=>document.documentElement.dataset.theme==='dark'?'dark':'light');
+ const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';applyTheme(next);setTheme(next)};
  useEffect(()=>{const onKey=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[]);
- return <header className="header"><div className="header-inner"><div className="header-left"><a href="#services">Services</a><a href="#gallery">Work</a><a href="#about">About</a></div><Logo/><div className="header-right"><a href="#packages">Packages</a><a href="#contact">Contact</a><a className="header-enquire" href="#contact">Plan your event</a></div><button className="menu-toggle" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-label={open?'Close menu':'Open menu'}>{open?<X/>:<Menu/>}</button></div><nav aria-label="Main navigation" className={open?'mobile-nav open':'mobile-nav'}>{nav.map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setOpen(false)}>{label}</a>)}<a href="#/services/bridal-beauty" onClick={()=>setOpen(false)}>Bridal & Beauty</a></nav></header>
+ return <header className="header"><div className="header-inner"><div className="header-left"><a href="#services">Services</a><a href="#gallery">Work</a><a href="#about">About</a></div><Logo/><div className="header-right"><a href="#packages">Packages</a><a href="#contact">Contact</a><ThemeToggle theme={theme} onToggle={toggleTheme}/><a className="header-enquire" href="#contact">Plan your event</a></div><div className="header-mobile-tools"><ThemeToggle theme={theme} onToggle={toggleTheme}/><button className="menu-toggle" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-label={open?'Close menu':'Open menu'}>{open?<X/>:<Menu/>}</button></div></div><nav aria-label="Main navigation" className={open?'mobile-nav open':'mobile-nav'}>{nav.map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setOpen(false)}>{label}</a>)}<a href="#/services/bridal-beauty" onClick={()=>setOpen(false)}>Bridal & Beauty</a></nav></header>
 }
 function Hero(){return <section id="home" className="hero editorial-hero"><div className="hero-stage container"><p className="hero-kicker">Lusaka · Weddings · Events · Lifestyle</p><h1 className="hero-wordmark"><span>Kabod</span><span>Stylez</span></h1><div className="hero-collage"><Photo image={real.couple} className="hero-photo hero-photo-main"/><Photo image={real.reception} className="hero-photo hero-photo-side"/><Photo image={real.bridal} className="hero-photo hero-photo-tilt"/></div><div className="hero-bottom"><p>Your moments. Our masterpiece.</p><div className="hero-actions"><a className="button" href="#contact">Plan your event</a><a className="circle-link" href="#gallery">Work</a></div></div></div></section>}
 function SectionHead({label,title,description,center=false}){return <div className={'section-head '+(center?'center':'')}><div className="eyebrow">{label}</div><h2>{title}</h2>{description&&<p>{description}</p>}</div>}
