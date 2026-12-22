@@ -11,6 +11,7 @@ export const real={
  arrivals:photo('guest-arrivals.jpg','Reception venue ready for arrivals','center 54%'),
  vendors:photo('vendor-meeting.jpg','Vendor team meeting before the event','center 50%'),
  walkthrough:photo('on-site-walkthrough.jpg','Kabod Stylez team member at a reception venue','center 32%'),
+ aboutPortrait:photo('about-portrait.jpg','Kabod Stylez team member in a teal dress','center 22%'),
  outdoor:photo('outdoor-coordination.jpg','Outdoor venue coordination','center 43%'),
  eventDay:photo('event-day.jpg','On-site event coordination','center 40%')
 };
