@@ -18,7 +18,7 @@ export const real={
 const clip=(title,category,id,poster,description)=>({title,category,video:assetPath('portfolio/'+id+'.mp4'),image:poster,description});
 export const portfolio=[
  {title:'A celebration of togetherness',category:'Weddings',image:real.couple,description:'A portrait capturing the elegance of a couple’s celebration.'},
- clip('Engagement celebration','Weddings','engagement-services',photo('engagement-secondary.jpeg','Engagement celebration styled by Kabod Stylez','center 35%'),'Highlights from a joyful engagement celebration.'),
+ clip('Reception review','Weddings','engagement-services',photo('engagement-secondary.jpeg','Reception review by Kabod Stylez','center 35%'),'Highlights from a reception review.'),
  {title:'An ivory and gold reception',category:'Décor',image:real.reception,description:'Floral installations, white draping and a personalised dance floor.'},
  clip('A reception in detail','Décor','reception-tour',real.receptionTour,'A closer look at the finished venue.'),
  clip('Bridal preparations','Weddings','bridal-preparation',real.bridal,'The finishing touches before the celebration.'),
