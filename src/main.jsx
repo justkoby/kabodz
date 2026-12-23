@@ -7,6 +7,7 @@ import {real,portfolio,testimonials} from './portfolio.js';
 import './styles.css';
 
 function Photo({image,className='',style={}}){
+ if(image.video)return <div className={'photo actual-photo '+className} style={style}><video src={image.video} poster={image.src} autoPlay loop muted playsInline controls={className.includes('detail-image')} style={{display:'block',width:'100%',height:'100%',position:'absolute',inset:0,objectFit:'cover',objectPosition:image.position||'center'}}/></div>;
  if(image.direct)return <div className={'photo actual-photo '+className} style={style}><img src={image.src} alt={image.alt} loading={className.includes('hero-photo')?'eager':'lazy'} style={{objectPosition:image.position||'center'}}/></div>;
  const {src,width,height,x,y,w,h,alt}=image;
  return <div role="img" aria-label={alt} className={'photo '+className} style={{aspectRatio:w/h,'--ratio':w/h,...style}}><div className="photo-crop" style={{backgroundImage:'url("'+src+'")',backgroundSize:(width/w*100)+'% '+(height/h*100)+'%',backgroundPosition:(x/(width-w)*100)+'% '+(y/(height-h)*100)+'%'}}/></div>;

@@ -21,7 +21,7 @@ export const serviceDetails = [
  closing:'Our goal is to give couples the freedom to enjoy their special day while we take responsibility for the planning, structure and coordination behind the scenes.'
 },
 {
- slug:'event-management', title:'Event Management', image:real.eventDay, short:'Professional organisation and seamless execution for celebrations of every scale.',
+ slug:'event-management', title:'Event Management', image:{...real.eventDay,video:'portfolio/event-management.mp4'}, short:'Professional organisation and seamless execution for celebrations of every scale.',
  intro:'Our event management service focuses on the professional organisation, administration and execution of events. We take responsibility for ensuring that every component comes together seamlessly, allowing clients to concentrate on their guests and the purpose of the occasion.',
  groups:[{heading:'Our event management services include', items:[
  'Initial client consultation and event requirements assessment.',
@@ -131,7 +131,7 @@ export const serviceDetails = [
  closing:'Our objective is to ensure that every event has a clear direction, a well-managed programme and an engaging experience from commencement to conclusion.'
 },
 {
- slug:'bridal-beauty',title:'Bridal & Beauty', image:real.bridal, short:'Bridal makeup, styling and the finishing touches for your special day.',
+ slug:'bridal-beauty',title:'Bridal & Beauty', image:{direct:true,src:'hero/DSCF0114.jpg.webp',alt:'Bridal styling and beauty by Kabod Stylez',position:'center 25%'}, short:'Bridal makeup, styling and the finishing touches for your special day.',
  intro:'Look beautiful. Feel confident. Be you. Explore bridal makeup, wedding outfits and preparation services for your wedding journey.',
  groups:[{heading:'Bridal & lifestyle services',items:['Bridal makeup','Wedding dresses & outfits','Bride and groom preparation','Wedding car hire','Photography','Personalised wedding experiences']}],
  closing:'Contact us to discuss your preferred look and the bridal services you need.'
