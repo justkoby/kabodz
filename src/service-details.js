@@ -102,7 +102,7 @@ export const serviceDetails = [
  closing:'We recognise the importance of professionalism, punctuality, presentation and seamless execution in corporate environments. Our team works to ensure that every event reflects positively on the organisation and achieves its intended purpose.'
 },
 {
- slug:'mc-programmes',title:'MC & Director of Programmes', image:real.vendors, short:'Professional hosting, programme direction and effortless transitions.',
+ slug:'mc-programmes',title:'MC & Director of Programmes', image:{direct:true,src:'portfolio/mc-programmes.png',alt:'MC and celebration hosting at a wedding',position:'center 25%'}, short:'Professional hosting, programme direction and effortless transitions.',
  intro:'A well-executed event requires more than beautiful décor and proper organisation. It also requires effective communication, audience engagement and a professionally managed programme.',
  second:'Through our MC and Director of Programmes services, we provide the structure, energy and direction needed to keep events engaging, organised and flowing according to schedule.',
  groups:[
@@ -131,7 +131,7 @@ export const serviceDetails = [
  closing:'Our objective is to ensure that every event has a clear direction, a well-managed programme and an engaging experience from commencement to conclusion.'
 },
 {
- slug:'engagement-services',title:'Engagement Services', image:{direct:true,src:'hero/DSCF0447.jpg.webp',video:'portfolio/engagement-services.mp4',alt:'Engagement celebration planned and styled by Kabod Stylez',position:'center 40%'}, short:'Intimate proposals, traditional engagements and celebration styling crafted around your story.',
+ slug:'engagement-services',title:'Engagement Services', image:{direct:true,src:'portfolio/engagement-main.png',alt:'Elegant engagement celebration moment',position:'center 30%'}, secondaryImage:{direct:true,src:'portfolio/engagement-secondary.jpeg',alt:'Engagement celebration styling by Kabod Stylez',position:'center 35%'}, short:'Intimate proposals, traditional engagements and celebration styling crafted around your story.',
  intro:'An engagement is more than a formal announcement of love; it is the beautiful beginning of two families coming together to celebrate a lifetime commitment. At KABOD STYLEZ, we are committed to making this special milestone elegant, seamless and memorable.',
  second:'Our Engagement Planning Package is thoughtfully designed to take the pressure off the couple and their families while ensuring that every detail is professionally planned, coordinated and beautifully executed.',
  groups:[{heading:'Our engagement services include',items:[

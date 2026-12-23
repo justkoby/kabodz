@@ -32,27 +32,27 @@ function Header(){
 }
 const heroColumns=[
  [
-  {src:'hero/DSCF0114.jpg.webp',title:'SIGNATURE WEDDINGS',tag:'PLANNING & COORDINATION'},
-  {src:'hero/DSCF0250.jpg.webp',title:'FLORAL ARCHITECTURE',tag:'CEREMONY & RECEPTION DÉCOR'},
-  {src:'hero/DSCF0447.jpg.webp',title:'GRAND CELEBRATIONS',tag:'LUSAKA · EVENTS & LIFESTYLE'},
-  {src:'hero/IMG_1864.JPG.webp',title:'TIMELESS PORTRAITS',tag:'BRIDAL & COUPLE MOMENTS'},
+  {src:'hero/DSCF0114.jpg.webp',title:'BRIDAL MORNING',tag:'ELEGANT PREPARATION'},
+  {src:'hero/DSCF0250.jpg.webp',title:'FINISHING TOUCHES',tag:'BRIDAL JEWELLERY & STYLING'},
+  {src:'hero/DSCF0447.jpg.webp',title:'THE VOWS',tag:'CEREMONY MOMENTS'},
+  {src:'hero/IMG_1864.JPG.webp',title:'BRIDAL GLAM',tag:'SIGNATURE MAKEUP ARTISTRY'},
  ],
  [
-  {src:'hero/DSCF0135.jpg.webp',title:'BESPOKE STYLING',tag:'TABLESCAPES & AMBIANCE'},
-  {src:'hero/DSCF0251.jpg.webp',title:'RECEPTION DESIGN',tag:'LIGHTING & DRAPING'},
-  {src:'hero/DSCF0448.jpg.webp',title:'THE ROYAL TOUCH',tag:'LUXURY EVENT PRODUCTION'},
-  {src:'hero/IMG_1866.JPG.webp',title:'BRIDAL ELEGANCE',tag:'CURATED PREPARATION'},
+  {src:'hero/DSCF0135.jpg.webp',title:'BRIDAL PREPARATION',tag:'MORNING SUITE MOMENTS'},
+  {src:'hero/DSCF0251.jpg.webp',title:'JEWELLERY & GRACE',tag:'BRIDAL DRESSING SUITE'},
+  {src:'hero/DSCF0448.jpg.webp',title:'HEARTFELT VOWS',tag:'WEDDING CEREMONY'},
+  {src:'hero/IMG_1866.JPG.webp',title:'RADIANT BRIDE',tag:'SOFT GLAM & BEAUTY'},
  ],
  [
-  {src:'hero/DSCF0240.jpg.webp',title:'INTIMATE DETAILS',tag:'CENTREPIECES & FLORALS'},
-  {src:'hero/DSCF0258.jpg.webp',title:'EVENING GLOW',tag:'CANDLELIT RECEPTIONS'},
-  {src:'hero/IMG_1862.JPG.webp',title:'COUPLE STORIES',tag:'FULL-DAY COORDINATION'},
-  {src:'hero/IMG_1868.JPG.webp',title:'STYLE & GRACE',tag:'BRIDAL & LIFESTYLE'},
+  {src:'hero/DSCF0240.jpg.webp',title:'THE DRESSING SUITE',tag:'GETTING READY TOGETHER'},
+  {src:'hero/DSCF0258.jpg.webp',title:'JOYFUL REVEAL',tag:'BRIDAL BOUQUET & GOWN'},
+  {src:'hero/IMG_1862.JPG.webp',title:'QUIET ELEGANCE',tag:'BRIDAL MORNING PORTRAIT'},
+  {src:'hero/IMG_1868.JPG.webp',title:'THE FINAL DETAIL',tag:'BRIDAL BEAUTY & JEWELLERY'},
  ],
  [
-  {src:'hero/DSCF0373.jpg.webp',title:'CURATED SPACES',tag:'THEMED DÉCOR CONCEPTS'},
-  {src:'hero/IMG_1863.JPG.webp',title:'CELEBRATION MOMENTS',tag:'FAMILY & MILESTONES'},
-  {src:'hero/IMG_1870.JPG.webp',title:'KABOD SIGNATURE',tag:'YOUR MOMENTS. OUR MASTERPIECE.'},
+  {src:'hero/DSCF0373.jpg.webp',title:'THE VEIL REVEAL',tag:'COUPLE CEREMONY MOMENT'},
+  {src:'hero/IMG_1863.JPG.webp',title:'TIMELESS BEAUTY',tag:'BRIDAL BOUQUET & MAKEUP'},
+  {src:'hero/IMG_1870.JPG.webp',title:'MONOCHROME GRACE',tag:'EDITORIAL BRIDAL PORTRAIT'},
  ],
 ];
 const heroMarqueeItems=['Wedding Planning','Luxury Décor','Bridal Styling','Floral Design','Corporate Events','Day-Of Coordination','MC & Hosting'];
@@ -114,6 +114,11 @@ function Hero(){
      <div className="ogk-hero-track" ref={trackRefs[cIdx]}>
       {repeated.map((item,i)=><div className="ogk-hero-tile" key={`${cIdx}-${i}`}>
        <img src={item.src} alt={item.title} className="ogk-hero-tile-img" loading="eager" decoding="async"/>
+       <div className="ogk-hero-tile-overlay"/>
+       <div className="ogk-hero-tile-info">
+        <span className="ogk-hero-tile-title">{item.title}</span>
+        <span className="ogk-hero-tile-tag">{item.tag}</span>
+       </div>
       </div>)}
      </div>
     </div>;
@@ -143,7 +148,7 @@ function SectionHead({label,title,description,center=false}){return <div classNa
 function About(){return <section id="about" className="about section"><div className="container about-grid"><div className="about-images"><Photo image={real.aboutPortrait} className="about-main"/></div><div className="about-copy"><SectionHead label="About" title="More than events. It's a lifestyle."/>{commitment.map(p=><p key={p}>{p}</p>)}<a className="text-link" href="#contact">Start a conversation <ArrowRight size={18}/></a></div></div></section>}
 function Services(){return <section id="services" className="section services"><div className="container"><SectionHead label="Services" title="Plan. Style. Celebrate." description="Wedding planning, engagements, event management, décor, family celebrations, corporate events and hosting."/><div className="service-rows">{serviceDetails.filter(s=>s.slug!=='bridal-beauty').map((service,i)=><a className="service-row" key={service.slug} href={'#/services/'+service.slug}><span className="service-num">{String(i+1).padStart(2,'0')}</span><div className="service-row-copy"><h3>{service.title}</h3><p>{service.short}</p></div><Photo image={service.image} className="service-row-photo"/></a>)}</div></div></section>}
 function Beauty(){return <section className="section beauty-intro" id="beauty"><div className="container beauty-grid"><div className="beauty-copy"><SectionHead label="Bridal & Beauty" title="Look beautiful. Feel confident." description="Bridal makeup, wedding outfits, preparation, car hire and photography."/><a className="button" href="#/services/bridal-beauty">See bridal services</a></div><div className="beauty-photos"><Photo image={{direct:true,src:'hero/DSCF0114.jpg.webp',alt:'Bridal styling and beauty by Kabod Stylez',position:'center 25%'}} className="beauty-main"/><Photo image={{direct:true,src:'hero/DSCF0258.jpg.webp',alt:'Bridal elegance and preparation',position:'center 25%'}} className="beauty-small"/></div></div></section>}
-function ServicePage({service,chooseService}){return <main id="main" className="detail-page"><div className="container"><a className="breadcrumb" href="#services"><ChevronLeft size={17}/> All services</a><div className="detail-hero"><div><div className="eyebrow">Services</div><h1>{service.title}</h1><p>{service.intro}</p>{service.second&&<p>{service.second}</p>}<button className="button" onClick={()=>chooseService(service.title)}>Enquire about this service <ArrowUpRight size={16}/></button></div><Photo image={service.image} className="detail-image"/></div><div className="detail-body"><div className="detail-content">{service.groups.map(g=><section className="detail-group" key={g.heading}><h2>{g.heading}</h2><ul>{g.items.map((item,i)=><li key={i}><Check size={18}/><div>{Array.isArray(item)?<><strong>{item[0]}</strong><p>{item[1]}</p></>:<p>{item}</p>}</div></li>)}</ul></section>)}<p className="detail-closing">{service.closing}</p><button className="button" onClick={()=>chooseService(service.title)}>Plan your event</button></div><aside className="service-aside"><h3>Explore our services</h3>{serviceDetails.map(s=><a className={s.slug===service.slug?'current':''} key={s.slug} href={'#/services/'+s.slug}>{s.title}<ArrowRight size={15}/></a>)}</aside></div></div></main>}
+function ServicePage({service,chooseService}){return <main id="main" className="detail-page"><div className="container"><a className="breadcrumb" href="#services"><ChevronLeft size={17}/> All services</a><div className="detail-hero"><div><div className="eyebrow">Services</div><h1>{service.title}</h1><p>{service.intro}</p>{service.second&&<p>{service.second}</p>}<button className="button" onClick={()=>chooseService(service.title)}>Enquire about this service <ArrowUpRight size={16}/></button></div>{service.secondaryImage?<div className="detail-images"><Photo image={service.image} className="detail-image"/><Photo image={service.secondaryImage} className="detail-image detail-image-secondary"/></div>:<Photo image={service.image} className="detail-image"/>}</div><div className="detail-body"><div className="detail-content">{service.groups.map(g=><section className="detail-group" key={g.heading}><h2>{g.heading}</h2><ul>{g.items.map((item,i)=><li key={i}><Check size={18}/><div>{Array.isArray(item)?<><strong>{item[0]}</strong><p>{item[1]}</p></>:<p>{item}</p>}</div></li>)}</ul></section>)}<p className="detail-closing">{service.closing}</p><button className="button" onClick={()=>chooseService(service.title)}>Plan your event</button></div><aside className="service-aside"><h3>Explore our services</h3>{serviceDetails.map(s=><a className={s.slug===service.slug?'current':''} key={s.slug} href={'#/services/'+s.slug}>{s.title}<ArrowRight size={15}/></a>)}</aside></div></div></main>}
 
 function Gallery(){
  const [filter,setFilter]=useState('All'),[selected,setSelected]=useState(null);
