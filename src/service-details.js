@@ -59,7 +59,7 @@ export const serviceDetails = [
  closing:'Whether the desired aesthetic is modern luxury, timeless elegance, romantic, contemporary or traditional, we create environments that leave lasting impressions.'
 },
 {
- slug:'family-celebrations', title:'Birthdays & Family Celebrations', image:real.table, short:"Meaningful celebrations for life's most precious milestones.",
+ slug:'family-celebrations', title:'Birthdays & Family Celebrations', image:{direct:true,src:'portfolio/family-celebrations.png',alt:'Couple cutting a birthday cake at a family celebration',position:'center 35%'}, short:"Meaningful celebrations for life's most precious milestones.",
  intro:"We specialise in creating beautiful and memorable experiences for life's most meaningful milestones. From intimate birthday dinners to grand celebrations, anniversaries, baby showers, bridal showers, engagement parties and family gatherings, we bring creativity and organisation to every occasion.",
  groups:[{heading:'Our services include',items:[
  'Event concept development and theme selection.',
@@ -129,6 +129,20 @@ export const serviceDetails = [
  ]}
  ],
  closing:'Our objective is to ensure that every event has a clear direction, a well-managed programme and an engaging experience from commencement to conclusion.'
+},
+{
+ slug:'engagement-services',title:'Engagement Services', image:{direct:true,src:'hero/DSCF0447.jpg.webp',video:'portfolio/engagement-services.mp4',alt:'Engagement celebration planned and styled by Kabod Stylez',position:'center 40%'}, short:'Intimate proposals, traditional engagements and celebration styling crafted around your story.',
+ intro:'An engagement is more than a formal announcement of love; it is the beautiful beginning of two families coming together to celebrate a lifetime commitment. At KABOD STYLEZ, we are committed to making this special milestone elegant, seamless and memorable.',
+ second:'Our Engagement Planning Package is thoughtfully designed to take the pressure off the couple and their families while ensuring that every detail is professionally planned, coordinated and beautifully executed.',
+ groups:[{heading:'Our engagement services include',items:[
+ ['Proposal & Engagement Concept','Developing personalised concepts, themes and mood boards that reflect your relationship and story.'],
+ ['Traditional & Modern Engagement Planning','Coordinating family traditions, protocols, timelines and modern celebration touches seamlessly.'],
+ ['Venue Sourcing & Transformation','Selecting and styling intimate or grand spaces with floral backdrops, lighting and elegant tablescapes.'],
+ ['Décor, Florals & Signage','Curating statement backdrops, candlelit settings, custom monograms and floral installations.'],
+ ['Vendor & Entertainment Coordination','Managing catering, photography, videography, music and hosting so every moment flows effortlessly.'],
+ ['Guest Hospitality & On-the-Day Management','Overseeing arrivals, seating, programme flow and full on-site coordination from start to finish.']
+ ]}],
+ closing:'Whether you envision a quiet, romantic setting or a vibrant celebration with family and friends, we bring elegance, structure and heart to your engagement.'
 },
 {
  slug:'bridal-beauty',title:'Bridal & Beauty', image:{direct:true,src:'hero/DSCF0114.jpg.webp',alt:'Bridal styling and beauty by Kabod Stylez',position:'center 25%'}, short:'Bridal makeup, styling and the finishing touches for your special day.',
