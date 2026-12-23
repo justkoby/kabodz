@@ -29,7 +29,120 @@ function Header(){
  useEffect(()=>{const onKey=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[]);
  return <header className="header"><div className="header-inner"><div className="header-left"><a href="#services">Services</a><a href="#gallery">Work</a><a href="#about">About</a></div><Logo/><div className="header-right"><a href="#packages">Packages</a><a href="#contact">Contact</a><ThemeToggle theme={theme} onToggle={toggleTheme}/><a className="header-enquire" href="#contact">Plan your event</a></div><div className="header-mobile-tools"><ThemeToggle theme={theme} onToggle={toggleTheme}/><button className="menu-toggle" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-label={open?'Close menu':'Open menu'}>{open?<X/>:<Menu/>}</button></div></div><nav aria-label="Main navigation" className={open?'mobile-nav open':'mobile-nav'}>{nav.map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setOpen(false)}>{label}</a>)}<a href="#/services/bridal-beauty" onClick={()=>setOpen(false)}>Bridal & Beauty</a></nav></header>
 }
-function Hero(){return <section id="home" className="hero editorial-hero"><div className="hero-stage container"><p className="hero-kicker">Lusaka · Weddings · Events · Lifestyle</p><h1 className="hero-wordmark"><span>Kabod</span><span>Stylez</span></h1><div className="hero-collage"><Photo image={real.couple} className="hero-photo hero-photo-main"/><Photo image={real.reception} className="hero-photo hero-photo-side"/><Photo image={real.bridal} className="hero-photo hero-photo-tilt"/></div><div className="hero-bottom"><p>Your moments. Our masterpiece.</p><div className="hero-actions"><a className="button" href="#contact">Plan your event</a><a className="circle-link" href="#gallery">Work</a></div></div></div></section>}
+const heroColumns=[
+ [
+  {src:'hero/DSCF0114.jpg.webp',title:'SIGNATURE WEDDINGS',tag:'PLANNING & COORDINATION'},
+  {src:'hero/DSCF0250.jpg.webp',title:'FLORAL ARCHITECTURE',tag:'CEREMONY & RECEPTION DÉCOR'},
+  {src:'hero/DSCF0447.jpg.webp',title:'GRAND CELEBRATIONS',tag:'LUSAKA · EVENTS & LIFESTYLE'},
+  {src:'hero/IMG_1864.JPG.webp',title:'TIMELESS PORTRAITS',tag:'BRIDAL & COUPLE MOMENTS'},
+ ],
+ [
+  {src:'hero/DSCF0135.jpg.webp',title:'BESPOKE STYLING',tag:'TABLESCAPES & AMBIANCE'},
+  {src:'hero/DSCF0251.jpg.webp',title:'RECEPTION DESIGN',tag:'LIGHTING & DRAPING'},
+  {src:'hero/DSCF0448.jpg.webp',title:'THE ROYAL TOUCH',tag:'LUXURY EVENT PRODUCTION'},
+  {src:'hero/IMG_1866.JPG.webp',title:'BRIDAL ELEGANCE',tag:'CURATED PREPARATION'},
+ ],
+ [
+  {src:'hero/DSCF0240.jpg.webp',title:'INTIMATE DETAILS',tag:'CENTREPIECES & FLORALS'},
+  {src:'hero/DSCF0258.jpg.webp',title:'EVENING GLOW',tag:'CANDLELIT RECEPTIONS'},
+  {src:'hero/IMG_1862.JPG.webp',title:'COUPLE STORIES',tag:'FULL-DAY COORDINATION'},
+  {src:'hero/IMG_1868.JPG.webp',title:'STYLE & GRACE',tag:'BRIDAL & LIFESTYLE'},
+ ],
+ [
+  {src:'hero/DSCF0373.jpg.webp',title:'CURATED SPACES',tag:'THEMED DÉCOR CONCEPTS'},
+  {src:'hero/IMG_1863.JPG.webp',title:'CELEBRATION MOMENTS',tag:'FAMILY & MILESTONES'},
+  {src:'hero/IMG_1870.JPG.webp',title:'KABOD SIGNATURE',tag:'YOUR MOMENTS. OUR MASTERPIECE.'},
+ ],
+];
+const heroMarqueeItems=['Wedding Planning','Luxury Décor','Bridal Styling','Floral Design','Corporate Events','Day-Of Coordination','MC & Hosting'];
+function measureCycle(track,grid,count){
+ if(track&&track.children.length>count){
+  const h=track.children[count].offsetTop-track.children[0].offsetTop;
+  if(h>0)return h;
+ }
+ if(grid){
+  const s=getComputedStyle(grid);
+  const cardH=parseFloat(s.getPropertyValue('--project-card-height'))||440;
+  const gap=parseFloat(getComputedStyle(track||grid).rowGap)||parseFloat(s.getPropertyValue('--project-track-gap'))||32;
+  if(count>0)return count*(cardH+gap);
+ }
+ return 1888;
+}
+function Hero(){
+ const gridRef=useRef(null);
+ const trackRefs=[useRef(null),useRef(null),useRef(null),useRef(null)];
+ const [isMobile,setIsMobile]=useState(()=>typeof window!=='undefined'&&window.innerWidth<=768);
+ useEffect(()=>{
+  const onResize=()=>setIsMobile(window.innerWidth<=768);
+  onResize();
+  window.addEventListener('resize',onResize);
+  return()=>window.removeEventListener('resize',onResize);
+ },[]);
+ const mobileCol1=[...heroColumns[0],...heroColumns[2]];
+ const mobileCol2=[...heroColumns[1],...heroColumns[3]];
+ const cols=isMobile?[mobileCol1,mobileCol2]:heroColumns;
+ useEffect(()=>{
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced)return;
+  let raf=0;
+  let autoOffset=0;
+  const speeds=[1,1.15,0.95,1.1];
+  const phases=isMobile?[0,180]:[0,320,640,960];
+  const tick=()=>{
+   autoOffset+=0.55;
+   const scrollBoost=window.scrollY*0.35;
+   const base=autoOffset+scrollBoost;
+   cols.forEach((col,idx)=>{
+    const el=trackRefs[idx].current;
+    if(!el)return;
+    const cycle=measureCycle(el,gridRef.current,col.length);
+    if(cycle<=0)return;
+    const pos=-(((base*speeds[idx]+phases[idx])%cycle+cycle)%cycle);
+    el.style.transform=`translate3d(0, ${pos}px, 0)`;
+   });
+   raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick);
+  return()=>cancelAnimationFrame(raf);
+ },[isMobile]);
+ return <section id="home" className="hero ogk-hero">
+  <div ref={gridRef} className="ogk-hero-grid" aria-hidden="true">
+   {cols.map((col,cIdx)=>{
+    const repeated=[...col,...col,...col];
+    return <div className="ogk-hero-col" key={cIdx}>
+     <div className="ogk-hero-track" ref={trackRefs[cIdx]}>
+      {repeated.map((item,i)=><div className="ogk-hero-tile" key={`${cIdx}-${i}`}>
+       <img src={item.src} alt={item.title} className="ogk-hero-tile-img" loading="eager" decoding="async"/>
+       <div className="ogk-hero-tile-overlay"/>
+       <div className="ogk-hero-tile-info">
+        <span className="ogk-hero-tile-title">{item.title}</span>
+        <span className="ogk-hero-tile-tag">{item.tag}</span>
+       </div>
+      </div>)}
+     </div>
+    </div>;
+   })}
+  </div>
+  <div className="ogk-hero-card">
+   <span className="ogk-hero-subtitle">Lusaka · Weddings · Events · Lifestyle</span>
+   <h1 className="ogk-hero-title">Kabod <em>Stylez</em></h1>
+   <p className="ogk-hero-body">Thoughtful wedding planning, luxury décor, bridal styling and seamless event coordination crafted around your story.</p>
+   <p className="ogk-hero-tagline">Your moments. Our masterpiece.</p>
+   <div className="ogk-hero-actions">
+    <a className="button" href="#contact">Plan your event</a>
+    <a className="ogk-hero-secondary" href="#gallery">Explore work <ArrowUpRight size={15}/></a>
+   </div>
+  </div>
+  <div className="ogk-partners-card" aria-hidden="true">
+   <span className="ogk-partners-label">Signature Experiences</span>
+   <div className="ogk-marquee-wrapper">
+    <div className="ogk-marquee-track">
+     {[0,1].map(g=><div className="ogk-marquee-group" key={g}>{heroMarqueeItems.map(item=><span className="ogk-marquee-item" key={item}>{item}</span>)}</div>)}
+    </div>
+   </div>
+  </div>
+ </section>;
+}
 function SectionHead({label,title,description,center=false}){return <div className={'section-head '+(center?'center':'')}><div className="eyebrow">{label}</div><h2>{title}</h2>{description&&<p>{description}</p>}</div>}
 function About(){return <section id="about" className="about section"><div className="container about-grid"><div className="about-images"><Photo image={real.aboutPortrait} className="about-main"/><Photo image={real.reception} className="about-small"/></div><div className="about-copy"><SectionHead label="About" title="More than events. It's a lifestyle."/>{commitment.map(p=><p key={p}>{p}</p>)}<a className="text-link" href="#contact">Start a conversation <ArrowRight size={18}/></a></div></div></section>}
 function Services(){return <section id="services" className="section services"><div className="container"><SectionHead label="Services" title="Plan. Style. Celebrate." description="Wedding planning, event management, décor, family celebrations, corporate events and hosting."/><div className="service-rows">{serviceDetails.slice(0,6).map((service,i)=><a className="service-row" key={service.slug} href={'#/services/'+service.slug}><span className="service-num">{String(i+1).padStart(2,'0')}</span><div className="service-row-copy"><h3>{service.title}</h3><p>{service.short}</p></div><Photo image={service.image} className="service-row-photo"/></a>)}</div></div></section>}
@@ -50,8 +163,10 @@ function Testimonials(){
 function Packages({choosePackage}){return <section id="packages" className="section packages"><div className="container"><SectionHead label="Packages" title="The Signature. The Luxe. The Royal." description="Three levels of planning and styling. Custom quotes follow the brief." center/><div className="package-grid">{packages.map(p=><article key={p.name} className={'package '+(p.featured?'featured':'')}><h3>{p.name}</h3><p className="package-sub">{p.sub}</p><div className="package-divider"/><ul>{p.items.map(item=><li key={item}><Check size={17}/>{item}</li>)}</ul><button className={p.featured?'button gold':'button outline'} onClick={()=>choosePackage(p.name)}>Enquire about this package</button></article>)}</div><p className="package-note">Custom quotes are prepared around your event requirements.</p></div></section>}
 function Contact({selection,setSelection,serviceSelection,setServiceSelection}){
  const [sent,setSent]=useState(false);
- function submit(event){event.preventDefault();const data=new FormData(event.currentTarget);const message=['Hello Kabod Stylez! I would like to plan an event.','Name: '+data.get('name'),'Event: '+data.get('event'),'Service: '+(data.get('service')||'To be discussed'),'Package: '+(data.get('package')||'Not sure yet'),'Date: '+(data.get('date')||'To be confirmed'),'Details: '+(data.get('details')||'I would like to discuss my options.')].join('\n');window.open(whatsapp(message),'_blank','noopener,noreferrer');setSent(true);}
- return <section id="contact" className="section contact"><div className="container contact-grid"><div><SectionHead label="Contact" title="Tell us the date." description="Share the event, the place and the feeling you want. We will take it from there."/><div className="contact-links"><a href={'tel:+'+business.whatsapp}><Phone size={19}/><span><small>CALL US</small>{business.phone}</span></a><a href={whatsapp()} target="_blank" rel="noreferrer"><MessageCircle size={19}/><span><small>CHAT ON WHATSAPP</small>Send us a message</span></a><div><MapPin size={19}/><span><small>BASED IN</small>{business.location}</span></div><a href={business.instagram} target="_blank" rel="noreferrer"><Instagram size={19}/><span><small>FOLLOW US</small>@kabodstylez</span></a></div></div><form className="enquiry" onSubmit={submit}><h3>Tell us about your event</h3><label>Your name<input name="name" placeholder="Full name" required autoComplete="name"/></label><div className="form-grid"><label>Event type<select name="event" required defaultValue=""><option value="" disabled>Select an event</option><option>Wedding</option><option>Birthday / family celebration</option><option>Corporate event</option><option>Bridal & lifestyle</option><option>Other</option></select></label><label>Event date<input type="date" name="date"/></label></div><label>Service of interest<select name="service" value={serviceSelection} onChange={e=>setServiceSelection(e.target.value)}><option value="">Not sure yet</option>{serviceDetails.map(s=><option key={s.slug}>{s.title}</option>)}</select></label><label>Preferred package<select name="package" value={selection} onChange={e=>setSelection(e.target.value)}><option value="">Not sure yet</option>{packages.map(p=><option key={p.name}>{p.name}</option>)}</select></label><label>Anything else?<textarea rows="4" name="details" placeholder="Venue, guest count, inspiration…"/></label><button className="button" type="submit">Continue on WhatsApp <MessageCircle size={18}/></button><p className="form-note" role="status">{sent?'Your enquiry is ready in WhatsApp. Review it and send when ready.':'Your details are not stored on this site.'}</p></form></div></section>
+ const [guests,setGuests]=useState('');
+ const [customGuests,setCustomGuests]=useState('');
+ function submit(event){event.preventDefault();const data=new FormData(event.currentTarget);const guestCount=guests==='Please specify'?(customGuests.trim()||'To be confirmed'):(data.get('guests')||'To be confirmed');const message=['Hello Kabod Stylez! I would like to plan an event.','Name: '+data.get('name'),'Event: '+data.get('event'),'Guests: '+guestCount,'Service: '+(data.get('service')||'To be discussed'),'Package: '+(data.get('package')||'Not sure yet'),'Date: '+(data.get('date')||'To be confirmed'),'Details: '+(data.get('details')||'I would like to discuss my options.')].join('\n');window.open(whatsapp(message),'_blank','noopener,noreferrer');setSent(true);}
+ return <section id="contact" className="section contact"><div className="container contact-grid"><div><SectionHead label="Contact" title="Tell us the date." description="Share the event, the place and the feeling you want. We will take it from there."/><div className="contact-links"><a href={'tel:+'+business.whatsapp}><Phone size={19}/><span><small>CALL US</small>{business.phone}</span></a><a href={whatsapp()} target="_blank" rel="noreferrer"><MessageCircle size={19}/><span><small>CHAT ON WHATSAPP</small>Send us a message</span></a><div><MapPin size={19}/><span><small>BASED IN</small>{business.location}</span></div><a href={business.instagram} target="_blank" rel="noreferrer"><Instagram size={19}/><span><small>FOLLOW US</small>@kabodstylez</span></a></div></div><form className="enquiry" onSubmit={submit}><h3>Tell us about your event</h3><label>Your name<input name="name" placeholder="Full name" required autoComplete="name"/></label><div className="form-grid"><label>Event type<select name="event" required defaultValue=""><option value="" disabled>Select an event</option><option>Wedding</option><option>Birthday / family celebration</option><option>Corporate event</option><option>Bridal & lifestyle</option><option>Other</option></select></label><label>Event date<input type="date" name="date"/></label></div><label>Number of guests<select name="guests" value={guests} onChange={e=>setGuests(e.target.value)} required><option value="" disabled>Select guest count</option><option value="0-100">0-100</option><option value="100-200">100-200</option><option value="Please specify">Please specify</option></select></label>{guests==='Please specify'&&<label>Specify number of guests<input name="guestsCustom" type="text" inputMode="numeric" placeholder="Enter estimated number of guests" value={customGuests} onChange={e=>setCustomGuests(e.target.value)} required/></label>}<label>Service of interest<select name="service" value={serviceSelection} onChange={e=>setServiceSelection(e.target.value)}><option value="">Not sure yet</option>{serviceDetails.map(s=><option key={s.slug}>{s.title}</option>)}</select></label><label>Preferred package<select name="package" value={selection} onChange={e=>setSelection(e.target.value)}><option value="">Not sure yet</option>{packages.map(p=><option key={p.name}>{p.name}</option>)}</select></label><label>Anything else?<textarea rows="4" name="details" placeholder="Venue, theme, inspiration…"/></label><button className="button" type="submit">Continue on WhatsApp <MessageCircle size={18}/></button><p className="form-note" role="status">{sent?'Your enquiry is ready in WhatsApp. Review it and send when ready.':'Your details are not stored on this site.'}</p></form></div></section>
 }
 function Footer(){return <footer className="footer"><div className="container"><div className="footer-main"><div><Logo footer/><p>Your moments. Our masterpiece.</p></div><div className="footer-links">{nav.slice(1).map(([label,id])=><a key={id} href={'#'+id}>{label}</a>)}</div><div className="footer-social"><a aria-label="Instagram" href={business.instagram} target="_blank" rel="noreferrer"><Instagram size={20}/></a><a aria-label="WhatsApp" href={whatsapp()} target="_blank" rel="noreferrer"><MessageCircle size={20}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Kabod Stylez. All rights reserved.</span><span>Lusaka, Zambia</span></div></div></footer>}
 function App(){
